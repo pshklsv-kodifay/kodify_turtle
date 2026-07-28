@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Онлайн-компилятор Python Turtle</title>
+    <link rel="icon" type="image/png" href="photo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+
+    <script src="skulpt-dist-master/skulpt.min.js"></script>
+    <script src="skulpt-dist-master/skulpt-stdlib.js"></script>
+    
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #282c34;
+            color: #abb2bf;
+            display: flex;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #editor-container {
+            background-color: #21252b;
+            border-right: 2px solid #181a1f;
+        }
+        #output-container {
+             background-color: #ffffff;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #61afef;
+            border-bottom: 1px solid #3b4048;
+            padding-bottom: 10px;
+        }
+        
+        /* CodeMirror styling */
+        .CodeMirror {
+            flex-grow: 1;
+            border: 1px solid #3b4048;
+            border-radius: 5px;
+            height: auto;
+            font-size: 14px;
+        }
+
+        #run-button {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            background-color: #61afef;
+            color: #282c34;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+        #run-button:hover {
+            background-color: #5295c9;
+        }
+        #turtle-canvas {
+            width: 100%;
+            height: 60%; /* Adjust height to make space for reminder */
+            background-color: #ffffff;
+            border-bottom: 1px solid #3b4048; /* Separator */
+            box-sizing: border-box;
+        }
+
+        #command-reminder {
+            height: 40%; /* Take remaining space */
+            padding: 15px;
+            background-color: #21252b;
+            color: #abb2bf;
+            overflow-y: auto; /* Make it scrollable */
+            border-radius: 0 0 5px 5px;
+        }
+        #command-reminder h3 {
+            color: #61afef;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+        .command-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .command-item {
+            background-color: #3b4048;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+        }
+        .command-item code {
+            color: #98c379; /* Green for code */
+            margin-left: 5px;
+        }
+        .command-item span { /* For emojis */
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+        .reminder-note {
+            margin-top: 20px;
+            font-style: italic;
+            text-align: center;
+            color: #5c6370;
+        }
+    </style>
+</head>
+<body>
+    <div id="editor-container" class="container">
+        <h2><a href="https://kodify.online" target="_blank"><img src="photo.png" alt="Kodify Online Logo" style="height: 24px; vertical-align: middle; margin-right: 10px;"></a>Редактор кода</h2>
+        <textarea id="code-editor" placeholder="import turtle&#10;&#10;t = turtle.Turtle()&#10;t.speed(3)&#10;&#10;for _ in range(4):&#10;    t.forward(100)&#10;    t.left(90)"></textarea>
+        <button id="run-button">Запустить</button>
+    </div>
+    <div id="output-container" class="container">
+        <h2>Результат</h2>
+        <div id="turtle-canvas"></div>
+        <div id="command-reminder">
+            <h3>Твоя волшебная палочка: команды Turtle! 🪄</h3>
+            <div class="command-grid">
+                <div class="command-item">🐢 <code>forward(расстояние)</code> — Черепашка идет вперед!</div>
+                <div class="command-item">🔙 <code>backward(расстояние)</code> — Черепашка идет назад!</div>
+                <div class="command-item">↩️ <code>left(угол)</code> — Поворот налево (в градусах)!</div>
+                <div class="command-item">↪️ <code>right(угол)</code> — Поворот направо (в градусах)!</div>
+                <div class="command-item">🖊️ <code>penup()</code> — Поднять ручку (не рисует)!</div>
+                <div class="command-item">📝 <code>pendown()</code> — Опустить ручку (рисует)!</div>
+                <div class="command-item">🌈 <code>pencolor("цвет")</code> — Выбери цвет ручки!</div>
+                <div class="command-item">⚡ <code>speed(скорость)</code> — Быстрота черепашки (от 1 до 10)!</div>
+                <div class="command-item">⭕ <code>circle(радиус)</code> — Нарисуй круг!</div>
+                <div class="command-item">⚫ <code>dot(размер)</code> — Поставь точку!</div>
+                <div class="command-item">🎨 <code>begin_fill()</code> — Начни заливку цветом!</div>
+                <div class="command-item">🖌️ <code>end_fill()</code> — Закончи заливку!</div>
+            </div>
+            <p class="reminder-note">Помни, каждая команда начинается с `t.` потому что `t` — это имя твоей черепашки!</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
