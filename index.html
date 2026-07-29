@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Онлайн-компилятор Python Turtle</title>
-    <link rel="icon" type="image/png" href="photo.png">
+    <link rel="icon" type="image/png" href="Group 185065.png">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- CodeMirror CSS -->
@@ -59,7 +59,23 @@
             font-size: 14px;
         }
 
-        #run-button {
+        .template-buttons-group { /* Renamed for clarity */
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 15px; /* Added margin to separate from textarea */
+        }
+        .template-buttons-group button { /* Styles only for template buttons */
+            flex-grow: 1;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        #run-button { /* Reverted individual styling */
             padding: 12px 20px;
             font-size: 16px;
             font-weight: 500;
@@ -68,11 +84,25 @@
             color: #282c34;
             border: none;
             border-radius: 5px;
-            margin-top: 15px;
+            margin-top: 15px; /* Margin to separate from textarea */
             transition: background-color 0.3s ease;
         }
         #run-button:hover {
             background-color: #5295c9;
+        }
+        #load-template-button {
+            background-color: #98c379;
+            color: #282c34;
+        }
+        #load-template-button:hover {
+            background-color: #82a868;
+        }
+        #load-pattern-template-button {
+            background-color: #f9ab00; /* Example color for patterns */
+            color: #282c34;
+        }
+        #load-pattern-template-button:hover {
+            background-color: #d18a00;
         }
         #turtle-canvas {
             width: 100%;
@@ -131,6 +161,10 @@
 <body>
     <div id="editor-container" class="container">
         <h2><a href="https://kodify.online" target="_blank"><img src="photo.png" alt="Kodify Online Logo" style="height: 24px; vertical-align: middle; margin-right: 10px;"></a>Редактор кода</h2>
+        <div class="template-buttons-group">
+            <button id="load-template-button">Шаблон: Пиксель-арт</button>
+            <button id="load-pattern-template-button">Шаблон: Узоры (заглушка)</button>
+        </div>
         <textarea id="code-editor" placeholder="import turtle&#10;&#10;t = turtle.Turtle()&#10;t.speed(3)&#10;&#10;for _ in range(4):&#10;    t.forward(100)&#10;    t.left(90)"></textarea>
         <button id="run-button">Запустить</button>
     </div>

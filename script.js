@@ -5,7 +5,48 @@ var editor = CodeMirror.fromTextArea(document.getElementById("code-editor"), {
     lineNumbers: true,
     indentUnit: 4
 });
-editor.setValue("import turtle\n\n# Создаем черепашку\nt = turtle.Turtle()\nt.shape(\"turtle\")\nt.color(\"green\")\n\n# Рисуем квадрат\nt.speed(3)\nfor _ in range(4):\n    t.forward(100)\n    t.left(90)\n");
+editor.setValue("import turtle\n\n# --- Подготовка ---\nt = turtle.Turtle()\nt.shape(\"turtle\") # Set the shape to a turtle\n");
+
+const pixelArtTemplate = `import turtle
+
+# --- Подготовка ---
+t = turtle.Turtle()
+t.speed(0) # Максимальная скорость для мгновенной отрисовки
+t.penup()
+t.hideturtle() # Спрячем черепашку, чтобы не мешала
+
+PIXEL_SIZE = 20 # Размер одного "пикселя"
+
+# --- Волшебная функция для рисования пикселя ---
+def draw_pixel(x, y, color):
+    t.goto(x * PIXEL_SIZE, y * PIXEL_SIZE)
+    t.pendown()
+    t.begin_fill()
+    t.fillcolor(color)
+    for _ in range(4):
+        t.forward(PIXEL_SIZE)
+        t.left(90)
+    t.end_fill()
+    t.penup()
+
+draw_pixel(0, 0, "green")
+# Добавьте здесь еще вызовы draw_pixel, чтобы дорисовать персонажа!
+`;
+
+const patternTemplate = `import turtle
+t = turtle.Turtle()
+t.speed(0) # Увеличим скорость
+screen = turtle.Screen()
+screen.bgcolor("black")
+t.pencolor("yellow")`;
+
+document.getElementById('load-template-button').addEventListener('click', function() {
+    editor.setValue(pixelArtTemplate);
+});
+
+document.getElementById('load-pattern-template-button').addEventListener('click', function() {
+    editor.setValue(patternTemplate);
+});
 
 
 function outf(text) {
